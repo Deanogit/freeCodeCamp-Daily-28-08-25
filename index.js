@@ -1,20 +1,30 @@
-// Second Best
-// Given an array of integers representing the price of different laptops, and an integer representing your budget, return:
-
-// The second most expensive laptop if it is within your budget, or
-// The most expensive laptop that is within your budget, or
-// 0 if no laptops are within your budget.
-// Duplicate prices should be ignored.
-
 function getLaptopCost(laptops, budget) {
   console.log(laptops, budget);
+  const setter = new Set();
   let counter = laptops[0];
   // return 0 if budget < laptops
-  for (let i = 1; i < laptops.length; i++) {
+  for (let i = 0; i < laptops.length; i++) {
+    // console.log(laptops[i])
+    setter.add(laptops[i]);
     // counter =
     // if (budget < laptops[i]) {
-    //  console.log("Out of budget")
+    //   console.log("Out of budget")
     // }
   }
+  console.log(setter);
+  const arr = Array.from(setter);
+  console.log(arr);
+  const filtered = arr.filter((x) => x <= budget);
+  console.log(filtered);
+  const desc = filtered.sort((a, b) => b - a);
+  console.log(desc);
+  if (desc.length === 0) {
+    return 0;
+  } else if (desc.length >= 2) {
+    return desc[1];
+  } else {
+    return desc[0];
+  }
+
   return laptops;
 }
